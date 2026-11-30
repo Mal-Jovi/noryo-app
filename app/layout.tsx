@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ApolloClientProvider } from "./api/ApolloClientProvider";
 import { Geist, Geist_Mono } from "next/font/google";
 import { WindowControls } from "../components/WindowControls";
+import { StartupDisclaimer } from "../components/StartupDisclaimer";
 
 import "./globals.css";
 import { SettingsIcon } from "@/components/SettingsIcon";
@@ -34,11 +35,13 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://use.typekit.net/dau4ouf.css" />
       </head>
       <body className="app-container">
-        <div data-tauri-drag-region className="drag-bar">
-          <WindowControls />
-        </div>
-        <ApolloClientProvider>{children}</ApolloClientProvider>
-        <SettingsIcon />
+        <StartupDisclaimer>
+          <div data-tauri-drag-region className="drag-bar">
+            <WindowControls />
+          </div>
+          <ApolloClientProvider>{children}</ApolloClientProvider>
+          <SettingsIcon />
+        </StartupDisclaimer>
       </body>
     </html>
   );

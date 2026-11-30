@@ -13,6 +13,7 @@
     "windows": [
       {
         "title": "Noryo",
+        "backgroundColor": "#ffee6e",
         "width": 960,
         "height": 540,
         "resizable": true,

@@ -3,6 +3,7 @@
 
 :root {
   --font-size-base: 20px;
+  --color-shell-yellow: #ffee6e;
 
   /* Adobe Fonts*/
   --font-slab: "museo-slab", serif;
@@ -52,7 +53,7 @@
     min-width: 100%;
     display: flex;
     flex-direction: column;
-    background: #FFEE6E;
+    background: var(--color-shell-yellow);
     max-width: 24rem;
     margin-inline: auto;
     padding: 1.5rem 0rem 0rem 1.5rem;

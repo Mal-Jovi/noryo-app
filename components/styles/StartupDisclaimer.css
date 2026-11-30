@@ -1,0 +1,117 @@
+html:has(.startup-disclaimer),
+body:has(.startup-disclaimer) {
+  overflow: hidden;
+}
+
+.startup-disclaimer-cover,
+.startup-disclaimer::backdrop {
+  background: rgb(29 25 14 / 48%);
+  backdrop-filter: blur(6px);
+}
+
+.startup-disclaimer-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.startup-disclaimer[open] + .startup-disclaimer-cover {
+  display: none;
+}
+
+.startup-disclaimer[open]:not([data-dismissing]) {
+  animation: startup-disclaimer-enter 350ms ease-out both;
+}
+
+@keyframes startup-disclaimer-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.startup-disclaimer[data-dismissing] {
+  animation: startup-disclaimer-dismiss 750ms ease-out both;
+}
+
+.startup-disclaimer[data-dismissing]::backdrop {
+  animation: startup-disclaimer-clear-backdrop 750ms ease-out both;
+}
+
+/* Each fade lasts 500 ms. The backdrop starts 250 ms after the panel. */
+@keyframes startup-disclaimer-dismiss {
+  from { opacity: 1; }
+  66.667%, to { opacity: 0; }
+}
+
+@keyframes startup-disclaimer-clear-backdrop {
+  from, 33.333% { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.startup-disclaimer {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: min(36rem, calc(100% - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #e5dfc8;
+  border-block-start: 18px solid var(--color-shell-yellow);
+  border-radius: 10px;
+  background: var(--color-shell-yellow);
+  color: #292419;
+  box-shadow: 0 12px 36px rgb(29 25 14 / 28%);
+  font-family: var(--font-geist-sans), sans-serif;
+  line-height: 1.55;
+  text-align: start;
+}
+
+.startup-disclaimer-body {
+  border-radius: 10px 10px 0 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #fffdf6;
+}
+
+.startup-disclaimer h1 {
+  margin-block-end: 0.75rem;
+  font-family: var(--font-aquavit);
+  font-size: clamp(1.25rem, 4vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.startup-disclaimer p {
+  font-family: var(--font-dinosaur);
+}
+
+.startup-disclaimer p + p {
+  margin-block-start: 0.75rem;
+}
+
+.startup-disclaimer button {
+  display: block;
+  margin-block-start: 1.25rem;
+  margin-inline: auto;
+  min-block-size: 44px;
+  border: 1px solid #746216;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  background: var(--color-shell-yellow);
+  font-family: var(--font-aquavit);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.startup-disclaimer button:hover {
+  background: #ffe45c;
+}
+
+.startup-disclaimer h1:focus {
+  outline: none;
+}
+
+.startup-disclaimer button:focus-visible {
+  outline: 2px solid #5c4b10;
+  outline-offset: 3px;
+}
