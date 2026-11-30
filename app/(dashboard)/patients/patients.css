@@ -62,9 +62,7 @@
   text-align: center;
 }
 
-.patient-table td.gender-cell {
-  white-space: normal;
-  overflow-wrap: anywhere;
+.patient-table td.sex-cell {
   width: 1%;
 }
 

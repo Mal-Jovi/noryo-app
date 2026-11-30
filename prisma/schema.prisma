@@ -14,7 +14,7 @@ model Patient {
   lastName           String
   city               String
   province           String
-  gender             Gender
+  sex                Sex
   age                Int
   birthday           DateTime
   familyDoctorId     Int?
@@ -33,7 +33,7 @@ model Patient {
   @@index([lastClinicVisit])
   @@index([nextClinicVisit])
   @@index([province])
-  @@index([gender])
+  @@index([sex])
   @@index([lastName, firstName])
   @@index([familyDoctorId], map: "Patient_familyDoctorId_fkey")
   @@index([primaryDoctorId], map: "Patient_primaryDoctorId_fkey")
@@ -69,7 +69,7 @@ model Medication {
   @@index([genericName, brandName])
 }
 
-enum Gender {
+enum Sex {
   MALE
   FEMALE
   OTHER
