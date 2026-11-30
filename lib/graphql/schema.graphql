@@ -9,7 +9,7 @@ type Patient {
   lastName: String!
   city: String!
   province: String!
-  gender: Gender!
+  sex: Sex!
   birthday: DateTime!
   age: Int!
   familyDoctorId: Int
@@ -49,7 +49,7 @@ type Medication {
   patients: [Patient!]!
 }
 
-enum Gender {
+enum Sex {
   MALE
   FEMALE
   OTHER
@@ -65,7 +65,7 @@ type Query {
     lastName: String
     city: String
     province: String
-    gender: Gender
+    sex: Sex
     birthday: DateTime
     familyDoctorId: Int
     primaryDoctorId: Int
@@ -99,7 +99,7 @@ input CreatePatientInput {
   lastName: String!
   city: String!
   province: String!
-  gender: Gender!
+  sex: Sex!
   birthday: DateTime!
   age: Int!
   familyDoctorId: Int
@@ -137,7 +137,7 @@ input UpdatePatientInput {
   lastName: String
   city: String
   province: String
-  gender: Gender
+  sex: Sex
   birthday: DateTime
   age: Int
   familyDoctorId: Int

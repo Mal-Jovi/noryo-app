@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { prisma } from "../lib/prisma";
-import { Gender } from "../lib/generated/prisma";
+import { Sex } from "../lib/generated/prisma";
 
 async function main() {
   console.log("Inserting a new patient...");
@@ -12,7 +12,7 @@ async function main() {
       lastName: "Sidhu",
       city: "Vancouver",
       province: "BC",
-      gender: Gender.MALE,
+      sex: Sex.MALE,
       age: 29,
       birthday: new Date("1997-03-15"),
       primaryDoctorId: 1, // Gregory House
