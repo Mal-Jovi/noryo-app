@@ -5,7 +5,6 @@ import { WindowControls } from "../components/WindowControls";
 import { StartupDisclaimer } from "../components/StartupDisclaimer";
 
 import "./globals.css";
-import { SettingsIcon } from "@/components/SettingsIcon";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -40,7 +39,13 @@ export default function RootLayout({
             <WindowControls />
           </div>
           <ApolloClientProvider>{children}</ApolloClientProvider>
-          <SettingsIcon />
+          <span
+            className="app-info-icon"
+            role="img"
+            aria-label="App information"
+          >
+            <span aria-hidden="true">i</span>
+          </span>
         </StartupDisclaimer>
       </body>
     </html>

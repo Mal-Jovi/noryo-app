@@ -49,20 +49,41 @@
   }
 
   .app-container {
+    --app-yellow: #ffee6e;
+    --bottom-icon-size: 24px;
+    --bottom-icon-inset: 10px;
     min-height: 100%;
     min-width: 100%;
     display: flex;
     flex-direction: column;
-    background: var(--color-shell-yellow);
+    background: var(--app-yellow);
     max-width: 24rem;
     margin-inline: auto;
     padding: 1.5rem 0rem 0rem 1.5rem;
     text-align: center;
-    box-shadow: inset 0 1px 1px 0 #ffffff, inset 0 -1px 2px 0 rgba(0, 0, 0, 0.2);
+    box-shadow:
+      inset 0 1px 1px 0 #ffffff,
+      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.2);
   }
 
   .drag-bar {
     @apply absolute top-0 left-0 right-0 h-10 w-full z-50 cursor-default;
+  }
+
+  .app-info-icon {
+    position: absolute;
+    bottom: var(--bottom-icon-inset);
+    left: 5px;
+    display: grid;
+    place-items: center;
+    width: var(--bottom-icon-size);
+    height: var(--bottom-icon-size);
+    color: color-mix(in srgb, var(--app-yellow) 73%, #705000);
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font:
+      600 16px/1 Arial,
+      sans-serif;
   }
 
   .title {

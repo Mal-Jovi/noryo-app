@@ -16,9 +16,6 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     <div className="pageLayout" data-tab={activeTab}>
       <NavigationPane />
       <PagePane>{children}</PagePane>
-      <footer className="dashboard-footer">
-        <h5>© Jovi Sidhu 2026</h5>
-      </footer>
     </div>
   );
 }

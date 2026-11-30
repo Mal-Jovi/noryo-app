@@ -1,14 +1,13 @@
 .settings-icon {
-  position: absolute;
-
-  width: 24px;
-  height: 24px;
-
-  bottom: 6px;
-  left: 5px;
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: var(--bottom-icon-size);
+  height: var(--bottom-icon-size);
+  margin: auto 0 var(--bottom-icon-inset) 10px;
 }
 
 .settings-icon img {
-  filter: brightness(0) invert(46%) sepia(96%) saturate(1100%) hue-rotate(24deg)
-    brightness(90%);
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) invert(67%);
 }
