@@ -20,7 +20,7 @@ Medication names and other healthcare terms may refer to real products or condit
 - **Bun**: JavaScript/TypeScript runtime and package manager.
 - **Apollo Server & GraphQL**: GraphQL API server with TypeScript code generation (`graphql-codegen`).
 - **Prisma**: Database ORM and schema migrations.
-- **MariaDB**: Relational database.
+- **MySQL**: Relational database.
 
 
 ## ⚠️ Licensing & Commercial Use Notice

@@ -14,7 +14,9 @@ export const PagePane = ({
   return (
     <div className="page-pane">
       <SearchBar />
-      <div className="page-pane-content">{children}</div>
+      <main id="dashboard-content" className="page-pane-content" tabIndex={-1}>
+        {children}
+      </main>
     </div>
   );
 };

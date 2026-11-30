@@ -1,6 +1,7 @@
 "use client";
 
 import { NavigationTab } from "./NavigationTab";
+import { SettingsIcon } from "./SettingsIcon";
 import "./styles/Pane.css";
 
 export const NavigationPane = () => {
@@ -18,6 +19,7 @@ export const NavigationPane = () => {
       {Tabs.map((tab) => (
         <NavigationTab key={tab.href} label={tab.label} href={tab.href} />
       ))}
+      <SettingsIcon />
     </nav>
   );
 };
