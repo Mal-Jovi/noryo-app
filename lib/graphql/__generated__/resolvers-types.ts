@@ -41,7 +41,6 @@ export type CreatePatientInput = {
   city: Scalars['String']['input'];
   familyDoctorId?: InputMaybe<Scalars['Int']['input']>;
   firstName: Scalars['String']['input'];
-  gender: Gender;
   lastClinicVisit?: InputMaybe<Scalars['DateTime']['input']>;
   lastName: Scalars['String']['input'];
   medicationIds?: InputMaybe<Array<Scalars['Int']['input']>>;
@@ -51,6 +50,7 @@ export type CreatePatientInput = {
   primaryDoctorId: Scalars['Int']['input'];
   province: Scalars['String']['input'];
   secondaryCondition?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sex: Sex;
 };
 
 export type Doctor = {
@@ -65,13 +65,6 @@ export type Doctor = {
   primaryPatients: Array<Patient>;
   specialty: Scalars['String']['output'];
 };
-
-export enum Gender {
-  Female = 'FEMALE',
-  Male = 'MALE',
-  NotSpecified = 'NOT_SPECIFIED',
-  Other = 'OTHER'
-}
 
 export type Medication = {
   __typename?: 'Medication';
@@ -156,7 +149,6 @@ export type Patient = {
   familyDoctor?: Maybe<Doctor>;
   familyDoctorId?: Maybe<Scalars['Int']['output']>;
   firstName: Scalars['String']['output'];
-  gender: Gender;
   id: Scalars['Int']['output'];
   lastClinicVisit?: Maybe<Scalars['DateTime']['output']>;
   lastName: Scalars['String']['output'];
@@ -168,6 +160,7 @@ export type Patient = {
   primaryDoctorId: Scalars['Int']['output'];
   province: Scalars['String']['output'];
   secondaryCondition: Array<Scalars['String']['output']>;
+  sex: Sex;
   updatedAt: Scalars['DateTime']['output'];
 };
 
@@ -204,7 +197,6 @@ export type QueryPatientArgs = {
   city?: InputMaybe<Scalars['String']['input']>;
   familyDoctorId?: InputMaybe<Scalars['Int']['input']>;
   firstName?: InputMaybe<Scalars['String']['input']>;
-  gender?: InputMaybe<Gender>;
   lastName?: InputMaybe<Scalars['String']['input']>;
   medicationsName?: InputMaybe<Scalars['String']['input']>;
   phn?: InputMaybe<Scalars['String']['input']>;
@@ -212,7 +204,15 @@ export type QueryPatientArgs = {
   primaryDoctorId?: InputMaybe<Scalars['Int']['input']>;
   province?: InputMaybe<Scalars['String']['input']>;
   secondaryCondition?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sex?: InputMaybe<Sex>;
 };
+
+export enum Sex {
+  Female = 'FEMALE',
+  Male = 'MALE',
+  NotSpecified = 'NOT_SPECIFIED',
+  Other = 'OTHER'
+}
 
 export type UpdateDoctorInput = {
   email?: InputMaybe<Scalars['String']['input']>;
@@ -239,7 +239,6 @@ export type UpdatePatientInput = {
   city?: InputMaybe<Scalars['String']['input']>;
   familyDoctorId?: InputMaybe<Scalars['Int']['input']>;
   firstName?: InputMaybe<Scalars['String']['input']>;
-  gender?: InputMaybe<Gender>;
   lastClinicVisit?: InputMaybe<Scalars['DateTime']['input']>;
   lastName?: InputMaybe<Scalars['String']['input']>;
   medicationIds?: InputMaybe<Array<Scalars['Int']['input']>>;
@@ -249,6 +248,7 @@ export type UpdatePatientInput = {
   primaryDoctorId?: InputMaybe<Scalars['Int']['input']>;
   province?: InputMaybe<Scalars['String']['input']>;
   secondaryCondition?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sex?: InputMaybe<Sex>;
 };
 
 export type WithIndex<TObject> = TObject & Record<string, any>;
@@ -331,12 +331,12 @@ export type ResolversTypes = ResolversObject<{
   CreatePatientInput: CreatePatientInput;
   DateTime: ResolverTypeWrapper<Scalars['DateTime']['output']>;
   Doctor: ResolverTypeWrapper<Doctor>;
-  Gender: Gender;
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
   Medication: ResolverTypeWrapper<Medication>;
   Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Patient: ResolverTypeWrapper<Patient>;
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
+  Sex: Sex;
   String: ResolverTypeWrapper<Scalars['String']['output']>;
   UpdateDoctorInput: UpdateDoctorInput;
   UpdateMedicationInput: UpdateMedicationInput;
@@ -410,7 +410,6 @@ export type PatientResolvers<ContextType = GraphQLContext, ParentType extends Re
   familyDoctor?: Resolver<Maybe<ResolversTypes['Doctor']>, ParentType, ContextType>;
   familyDoctorId?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
   firstName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  gender?: Resolver<ResolversTypes['Gender'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   lastClinicVisit?: Resolver<Maybe<ResolversTypes['DateTime']>, ParentType, ContextType>;
   lastName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
@@ -422,6 +421,7 @@ export type PatientResolvers<ContextType = GraphQLContext, ParentType extends Re
   primaryDoctorId?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   province?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   secondaryCondition?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
+  sex?: Resolver<ResolversTypes['Sex'], ParentType, ContextType>;
   updatedAt?: Resolver<ResolversTypes['DateTime'], ParentType, ContextType>;
 }>;
 

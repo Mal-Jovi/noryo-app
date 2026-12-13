@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { faker } from "@faker-js/faker";
-import { Gender } from "../lib/generated/prisma";
+import { Sex } from "../lib/generated/prisma";
 import { prisma } from "../lib/prisma";
 
 faker.seed(20261122);
@@ -34,7 +34,7 @@ interface PatientSeed {
   lastName: string;
   city: string;
   province: string;
-  gender: Gender;
+  sex: Sex;
   birthday: Date;
   age: number;
   primaryDoctorLicense: string;
@@ -297,11 +297,11 @@ const LINKED_MED_DINS = MEDICATIONS.slice(0, 13).map(
 );
 
 function buildPatients(): PatientSeed[] {
-  const genders: Gender[] = [
-    ...Array(9).fill(Gender.MALE),
-    ...Array(10).fill(Gender.FEMALE),
-    ...Array(3).fill(Gender.OTHER),
-    ...Array(2).fill(Gender.NOT_SPECIFIED),
+  const sexes: Sex[] = [
+    ...Array(9).fill(Sex.MALE),
+    ...Array(10).fill(Sex.FEMALE),
+    ...Array(3).fill(Sex.OTHER),
+    ...Array(2).fill(Sex.NOT_SPECIFIED),
   ];
 
   // Family doctor distribution: 6 null, 10 same as primary, 8 different
@@ -424,7 +424,7 @@ function buildPatients(): PatientSeed[] {
       lastName,
       city: location.city,
       province: location.province,
-      gender: genders[idx],
+      sex: sexes[idx],
       birthday: normalizedBirthday,
       age,
       primaryDoctorLicense,
@@ -499,7 +499,7 @@ async function main() {
         lastName: p.lastName,
         city: p.city,
         province: p.province,
-        gender: p.gender,
+        sex: p.sex,
         birthday: p.birthday,
         age: p.age,
         primaryDoctorId,
@@ -518,7 +518,7 @@ async function main() {
         lastName: p.lastName,
         city: p.city,
         province: p.province,
-        gender: p.gender,
+        sex: p.sex,
         birthday: p.birthday,
         age: p.age,
         primaryDoctorId,

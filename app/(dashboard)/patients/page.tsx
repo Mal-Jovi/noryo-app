@@ -1,5 +1,6 @@
 "use client";
 import { useQuery, gql } from "@apollo/client";
+import type { Sex } from "@/lib/graphql/__generated__/resolvers-types";
 
 interface Patient {
   phn: string;
@@ -7,7 +8,7 @@ interface Patient {
   lastName: string;
   city: string;
   province: string;
-  gender: string;
+  sex: Sex;
   age: number;
   birthday: string;
   primaryDoctorId: number;
@@ -30,7 +31,7 @@ const GET_PATIENTS = gql`
       lastName
       city
       province
-      gender
+      sex
       age
       birthday
       primaryDoctorId
@@ -60,7 +61,7 @@ export default function PatientsPage() {
           <tr>
             <th>Name</th>
             <th>Age</th>
-            <th>Gender</th>
+            <th>Sex</th>
             <th>Province</th>
             <th className="city-cell-label">City</th>
             <th>Conditions</th>
@@ -75,7 +76,7 @@ export default function PatientsPage() {
                 {patient.firstName} {patient.lastName}
               </td>
               <td>{patient.age}</td>
-              <td className="gender-cell">{patient.gender}</td>
+              <td className="sex-cell">{patient.sex}</td>
               <td className="province-cell">{patient.province}</td>
               <td>{patient.city}</td>
               <td className="tag-cell">
